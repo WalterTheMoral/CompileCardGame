@@ -1,10 +1,10 @@
-from Game import *
+from NamespaceFile import *
 
 class Card:
     def __init__(self, points: int, protocol: Protocols,
-                 persistent: CommandGroup,
-                 immediate: CommandGroup,
-                 auxiliary: CommandGroup):
+                 persistent: List[Command],
+                 immediate: List[Command],
+                 auxiliary: List[Command]) -> None:
         self.points = points
         self.protocol = protocol
 
