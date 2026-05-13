@@ -11,3 +11,6 @@ class Stack:
 
     def pop(self) -> Card:
         return self.cards.pop()
+    
+    def flip_card(self):
+        self.cards[-1].is_flipped = not self.cards[-1].is_flipped

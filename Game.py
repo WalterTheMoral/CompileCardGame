@@ -20,11 +20,11 @@ class Game:
             affected_player: Player = player if command.affected_cards == AffectedCards.Self else opponent
             match command.type:
                 case CommandType.Discard | CommandType.Delete | CommandType.Return | CommandType.Flip:
-                    chosen_index = self.get_chosen_card_or_stack(self.players[command.choosing_player], command.type)
+                    chosen_index = self.get_chosen_card_or_stack(self.players[command.choosing_player], command)
 
                 case CommandType.Rearrange | CommandType.Shift | CommandType.Play:
-                    origin_index = self.get_chosen_card_or_stack(self.players[command.choosing_player], command.type)
-                    target_index = self.get_chosen_card_or_stack(self.players[command.choosing_player], command.type)
+                    origin_index = self.get_chosen_card_or_stack(self.players[command.choosing_player], command)
+                    target_index = self.get_chosen_card_or_stack(self.players[command.choosing_player], command)
                     if origin_index == target_index:
                         raise ValueError("פישלנו, אין קומפייל")
 
@@ -50,11 +50,14 @@ class Game:
                                               affected_player.stacks[target_index])
 
                 case CommandType.Rearrange:
-                    origin_protocol = affected_player.stacks[origin_index].type
-                    target_protocol = affected_player.stacks[origin_index].type
+                    origin_protocol = affected_player.stacks[origin_index].protocol
+                    target_protocol = affected_player.stacks[origin_index].protocol
 
-                    affected_player.stacks[origin_index].type = target_protocol
-                    affected_player.stacks[target_index].type = origin_protocol
+                    affected_player.stacks[origin_index].protocol = target_protocol
+                    affected_player.stacks[target_index].protocol = origin_protocol
+
+                case CommandType.Flip:
+                    affected_player.stacks[chosen_index].flip_card()
 
 
     def get_chosen_card_or_stack(self, player: Player, command: Command) -> int:
